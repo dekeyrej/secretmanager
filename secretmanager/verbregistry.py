@@ -9,10 +9,10 @@
 
 
 class VerbRegistry:
-    VERBS = {"INIT", "READ", "CREATE", "ROTATE", "LOGOUT"}
-
+    
     def __init__(self, registry):
         self._registry = registry  # or REGISTRY
+        self.VERBS = {"INIT", "READ", "CREATE", "ROTATE", "LOGOUT"}
 
     def get_handler(self, source: str, verb: str):
         source_map = self._registry.get(source.upper())

@@ -1,6 +1,11 @@
+import logging
+from sys import exit
+
 from secretmanager import SecretManager
 
-log_level = "INFO"
+log_level = logging.INFO
+logger = logging.getLogger(__name__)
+logger.setLevel(log_level)
 secretcfg = {
     "SOURCE": "ENVIRONMENT"
 }
@@ -14,12 +19,12 @@ secretdef = {
 }
 
 jsreturn = sm.execute(secretcfg.get("SOURCE"), "READ", sm, secretdef)
-if not jsreturn.get("status") == "success":
-    print(f"Error reading secrets: {jsreturn.get('error', 'Unknown error')}")
+if jsreturn.get("status") != "success":
+    logger.error(f"Error reading secrets: {jsreturn.get('error', 'Unknown error')}")
     exit(1)
 jssecrets = jsreturn.get("data", {})
 
-print("JSON Definition:")
+logger.info("JSON Definition:")
 for key in jssecrets:
     print(f"{key}: {jssecrets[key]}")
 
@@ -30,11 +35,11 @@ secretdef = {
 }
 
 ymreturn = sm.execute(secretcfg.get("SOURCE"), "READ", sm, secretdef)
-if not ymreturn.get("status") == "success":
-    print(f"Error reading secrets: {ymreturn.get('error', 'Unknown error')}")
+if ymreturn.get("status") != "success":
+    logger.error(f"Error reading secrets: {ymreturn.get('error', 'Unknown error')}")
     exit(1)
 ymsecrets = ymreturn.get("data", {})
 
-print("\nYAML Definition:")
+logger.info("YAML Definition:")
 for key in ymsecrets:
     print(f"{key}: {ymsecrets[key]}")

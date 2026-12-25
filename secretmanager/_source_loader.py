@@ -1,6 +1,7 @@
 import json
-import yaml
 import logging
+
+import yaml
 
 from secretmanager.manager import SecretManager
 
@@ -47,6 +48,7 @@ def read_data_from_file(file_path: str) -> str:
 def read_secrets_from_env(manager: SecretManager, secret_def: dict) -> dict:
     """Reads secrets from environment variables or a .env file"""
     import os
+    
     from dotenv import load_dotenv
 
     try:

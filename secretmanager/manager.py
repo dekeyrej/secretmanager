@@ -8,17 +8,17 @@ class SecretManager:
     """A class to manage secrets from various sources: file,
     environment variables, Kubernetes, and Vault."""
 
-    SOURCES = {"FILE", "ENVIRONMENT", "KUBERNETES", "KUBEVAULT"}
-
     def __init__(self, config: dict = None, log_level=logging.INFO):
         self.k8s_client = None
         self.hvac_client = None
         self.config = None
+        self.SOURCES = {"FILE", "ENVIRONMENT", "KUBERNETES", "KUBEVAULT"}
         logging.basicConfig(
             level=log_level, format="%(asctime)s - %(levelname)s - %(message)s"
         )
-        from secretmanager.verbregistry import VerbRegistry
+        # Importing registries for secret management _here_ to avoid circular imports
         from secretmanager.secretregistry import SECRET_VERB_REGISTRY
+        from secretmanager.verbregistry import VerbRegistry        
 
         self.registry = VerbRegistry(SECRET_VERB_REGISTRY)
         if not config:

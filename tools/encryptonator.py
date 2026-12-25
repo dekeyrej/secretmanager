@@ -1,11 +1,13 @@
 import argparse
 import json
 import logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-import sys
 import os
+import sys
 
 from secretmanager import SecretManager
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--json', help='JSON string to encrypt')
@@ -18,13 +20,13 @@ elif args.file:
     with open(args.file, 'r') as f:
         secrettext = f.read()
 else:
-    logging.error("No input source specified.")
+    logger.error("No input source specified.")
     sys.exit(1)
 
 try:
     secrets = json.loads(secrettext)
 except json.JSONDecodeError as e:
-    logging.error(f"Invalid JSON input: {e}")
+    logger.error(f"Invalid JSON input: {e}")
     sys.exit(1)
 
 with open("secretcfg.json") as f:
@@ -43,8 +45,8 @@ if validate:
     read_result = sm.execute(secretcfg.get("SOURCE"), "READ", sm, secretdef)
 
     if secrets != read_result.get("data", {}):
-        logging.error("Validation failed: secrets do not match.")
+        logger.error("Validation failed: secrets do not match.")
         raise ValueError("Validation failed: secrets do not match.")
     else:
-        logging.info("Validation successful: secrets match.")
+        logger.info("Validation successful: secrets match.")
 result = sm.execute(secretcfg.get("SOURCE"), "LOGOUT", sm)

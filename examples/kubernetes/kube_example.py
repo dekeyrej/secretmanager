@@ -2,7 +2,9 @@ import logging
 
 from secretmanager import SecretManager
 
-log_level   = "INFO"
+log_level   = logging.INFO
+logger = logging.getLogger(__name__)
+logger.setLevel(log_level)
 secretcfg = {
     "SOURCE": "KUBERNETES",
     "kube_config": None
@@ -20,7 +22,7 @@ secretdef1 = {
 }
 msresult = sm.execute("KUBERNETES", "READ", sm, secretdef1)
 if msresult.get("status") == "success":
-    logging.debug(f"Read Secret: {msresult.get('data')}")
+    logger.debug(f"Read Secret: {msresult.get('data')}")
     secrets.update(msresult.get("data"))
 
 
@@ -33,7 +35,7 @@ secretdef2 = {
 }
 cmresult = sm.execute("KUBERNETES", "READ", sm, secretdef2)
 if cmresult.get("status") == "success":
-    logging.debug(f"Read ConfigMap: {cmresult.get('data')}")
+    logger.debug(f"Read ConfigMap: {cmresult.get('data')}")
     secrets.update(cmresult.get("data"))
 
 # read single secret data value (by key) from one secret
@@ -45,9 +47,9 @@ secretdef3 = {
 }
 ssresult = sm.execute("KUBERNETES", "READ", sm, secretdef3)
 if ssresult.get("status") == "success":
-    logging.debug(f"Read Secret: {ssresult.get('data')}")
+    logger.debug(f"Read Secret: {ssresult.get('data')}")
     secrets.update({secretdef3["read_key"]: ssresult.get("data")})
 
-logging.info("Combined Secrets:")
-for key in secrets:
-    print(f"{key}: {secrets[key]}")
+logger.info("Combined Secrets:")
+for key, value in secrets.items():
+    logger.info(f"{key}: {value}")

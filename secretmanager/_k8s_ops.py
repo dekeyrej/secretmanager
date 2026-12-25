@@ -1,12 +1,14 @@
 import logging
-from kubernetes import client, config
+
+from kubernetes import (
+    client,
+    config,
+)
 from kubernetes.client.rest import ApiException
 
-from secretmanager.manager import SecretManager
-
 import secretmanager._crypto_utils as crypto_utils
-
 from secretmanager._source_loader import load_json_secrets
+from secretmanager.manager import SecretManager
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -186,10 +188,7 @@ def read_k8s_secret(manager: SecretManager, secret_def: dict):
                 secret_def["secret_name"], secret_def["namespace"]
             )
             logger.debug(
-                (
-                    f"Read ConfigMap API response: \n \
-                          {api_response.data}"
-                )
+                f"Read ConfigMap API response: \n{api_response.data}"
             )
             secrets = {}
             for data_name in api_response.data:

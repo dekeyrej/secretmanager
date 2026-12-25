@@ -1,5 +1,6 @@
 import json
 import logging
+
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
@@ -10,7 +11,7 @@ secretcfg = {
     "kube_config": None,
     "service_account": "default",
     "namespace" : "default",
-    "vault_url": "https://192.168.86.9:8200",
+    "vault_url": "https://moria.pjis.net:8200",
     "role": "demo",
     "ca_cert": True
 }

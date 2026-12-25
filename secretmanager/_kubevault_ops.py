@@ -1,23 +1,21 @@
 import logging
 
-from secretmanager.manager import SecretManager
-
 from secretmanager._k8s_ops import (
-    connect_to_k8s,
     _get_k8s_service_account_token,
-    read_k8s_secret,
+    connect_to_k8s,
     create_k8s_secret,
-)
-
-from secretmanager._vault_ops import (
-    connect_to_vault,
-    _authenticate_vault_via_kubernetes,
-    decrypt_data_with_vault,
-    encrypt_data_with_vault,
-    _rotate_vault_key,
-    logout_vault,
+    read_k8s_secret,
 )
 from secretmanager._source_loader import load_json_secrets
+from secretmanager._vault_ops import (
+    _authenticate_vault_via_kubernetes,
+    _rotate_vault_key,
+    connect_to_vault,
+    decrypt_data_with_vault,
+    encrypt_data_with_vault,
+    logout_vault,
+)
+from secretmanager.manager import SecretManager
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

@@ -2,6 +2,7 @@ import logging
 
 # from typing import Dict, Any
 import hvac
+
 import secretmanager._crypto_utils as crypto_utils
 
 logging.basicConfig(level=logging.INFO)
@@ -11,10 +12,10 @@ logger = logging.getLogger(__name__)
 def connect_to_vault(vault_url, ca_path=True):
     """Connect to Vault using the provided parameters"""
     if ca_path is True or ca_path == "True":
-        logging.debug("Using python CA bundle")
+        logger.debug("Using python CA bundle")
         hvac_client = hvac.Client(url=vault_url, verify=True)
     else:
-        logging.debug(f"Using custom CA bundle: {ca_path}")
+        logger.debug(f"Using custom CA bundle: {ca_path}")
         hvac_client = hvac.Client(url=vault_url, verify=ca_path)
     return hvac_client
 
@@ -48,8 +49,8 @@ def encrypt_data_with_vault(hvac_client, transit_key, data):
 
 
 def decrypt_data_with_vault(hvac_client, transit_key, data):
-    logger.debug(f"Passed data to decrypt_data_with_vault: {data}")
     """Decrypts data using a Vault transit key."""
+    logger.debug(f"Passed data to decrypt_data_with_vault: {data}")
     try:
         response = hvac_client.secrets.transit.decrypt_data(
             name=transit_key, ciphertext=data
@@ -66,8 +67,7 @@ def _rotate_vault_key(hvac_client, transit_key):
     try:
         current_key = hvac_client.secrets.transit.read_key(name=transit_key)
         logger.debug(
-            f"Current Key Version: \
-                     '{current_key['data']['latest_version']}'"
+            f"Current Key Version: '{current_key['data']['latest_version']}'"
         )
         # logger.debug(f"Current Key: '{current_key['data']['keys'][0]}'")
         response = hvac_client.secrets.transit.rotate_key(name=transit_key)
